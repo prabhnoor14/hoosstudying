@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HoosStudying</title>
+<style>
+  :root { --navy: #232D4B; --orange: #E57200; --bg: #F5F6FA; --text: #1f2433; --muted: #5b6275; --card: #fff; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--text); background: var(--bg); line-height: 1.6; }
+  header { background: linear-gradient(var(--navy), #151C33); color: #fff; padding: 48px 20px 40px; }
+  header .wrap, main { max-width: 900px; margin: 0 auto; }
+  header h1 { margin: 0; font-size: 2.4rem; }
+  header .bar { width: 56px; height: 5px; background: var(--orange); border-radius: 3px; margin: 10px 0 16px; }
+  header p { margin: 0; color: #d6dbea; font-size: 1.1rem; }
+  nav { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 8px; }
+  nav a { color: #fff; text-decoration: none; border: 1px solid #ffffff55; border-radius: 999px; padding: 4px 14px; font-size: .95rem; }
+  main { padding: 24px 20px 60px; }
+  section { background: var(--card); border-radius: 18px; padding: 24px 26px; margin: 22px 0; box-shadow: 0 2px 10px #0000000d; }
+  h2 { margin: 0 0 4px; color: var(--navy); }
+  .date { color: var(--orange); font-weight: 700; font-size: .9rem; letter-spacing: .03em; text-transform: uppercase; }
+  .muted { color: var(--muted); }
+  ul { padding-left: 22px; }
+  .slides { display: grid; gap: 14px; margin-top: 14px; }
+  .slides img { width: 100%; border-radius: 10px; border: 1px solid #e2e5ee; }
+  .shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 16px; margin-top: 14px; }
+  figure { margin: 0; }
+  .shots img { width: 100%; border-radius: 14px; border: 1px solid #e2e5ee; }
+  figcaption { text-align: center; font-size: .9rem; color: var(--muted); margin-top: 6px; }
+  table { border-collapse: collapse; width: 100%; margin-top: 10px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e6e8ef; vertical-align: top; }
+  th { color: var(--navy); }
+  code { background: #eef0f6; padding: 1px 5px; border-radius: 5px; }
+  footer { text-align: center; color: var(--muted); font-size: .9rem; padding-bottom: 30px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <h1>HoosStudying</h1>
+    <div class="bar"></div>
+    <p>A study-session board for UVA students: post a session, browse a live feed, join a group, and chat with it.</p>
+    <p style="margin-top:6px">CS 4720 Mobile Application Development, Fall 2026 &middot; Android (Kotlin, Jetpack Compose, Firebase)</p>
+    <nav>
+      <a href="#idea">Idea</a>
+      <a href="#team">Team</a>
+      <a href="#pitch">Pitch</a>
+      <a href="#st1">Show &amp; Tell 1</a>
+      <a href="#st2">Show &amp; Tell 2</a>
+      <a href="#addons">Add-ons</a>
+      <a href="#demo">Demo Day</a>
+      <a href="#final">Final</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section id="idea">
+  <span class="date">Oct 20 &ndash; 26</span>
+  <h2>The idea</h2>
+  <p>Finding a study group at UVA is scattered: some classes use Piazza, some use group chats, some have nothing.
+  HoosStudying is one place to look. A student posts a study session for a course or a goal (exam prep, homework
+  help, focus time) with a time, place and group size. Others browse a live feed, join, and coordinate in a group chat.</p>
+</section>
+
+<section id="team">
+  <h2>Team and who did what</h2>
+  <p>Solo project: Prabhnoor Kaur (wws2ns). I did every part: idea and design, wireframes, Firebase setup, the Firestore data model and security rules,
+  all screens, testing, and the demo.</p>
+  <p class="muted"><strong>AI usage:</strong> I used Claude to help make the slides and visuals, to help plan, and to help write and test code.
+  The idea, the screens and flow, the data model, the rules and the feature choices are mine, and I reviewed all of the code.</p>
+</section>
+
+<section id="pitch">
+  <span class="date">Oct 27 &middot; Pitch</span>
+  <h2>Pitch slides</h2>
+  <p>Three slides: the idea, the four main screens, and the plan. <a href="slides/pitch.pdf">Download the PDF</a></p>
+  <div class="slides">
+    <img src="images/pitch-1.png" alt="Pitch slide 1: the idea">
+    <img src="images/pitch-2.png" alt="Pitch slide 2: the screens">
+    <img src="images/pitch-3.png" alt="Pitch slide 3: the plan">
+  </div>
+</section>
+
+<section id="st1">
+  <span class="date">Nov 9 &middot; Show &amp; Tell 1</span>
+  <h2>Design: wireframes, user flow and data plan</h2>
+  <ul>
+    <li>Wireframes for every screen in the Lecture 14 style, including login and the empty state.</li>
+    <li>User flow: Sessions, Map and Settings are tabs of one bottom bar. Session details and the group chat are one screen. Posting makes you the first member.</li>
+    <li>Firestore collections and a security-rule plan for each one.</li>
+    <li>Optional features proposed for 75 XP: in-app messaging, map, settings with DataStore, Google sign-in.</li>
+  </ul>
+  <div class="slides">
+    <img src="images/st1-user-flow.png" alt="User flow">
+    <img src="images/st1-wireframes-1.png" alt="Wireframes: login, create account, sessions, filter, post">
+    <img src="images/st1-wireframes-2.png" alt="Wireframes: session details, map, settings, empty state">
+    <img src="images/st1-firestore.png" alt="Firestore collections and rule plan">
+    <img src="images/st1-optional-features.png" alt="Optional features">
+    <img src="images/st1-plan.png" alt="Plan to demo day">
+  </div>
+</section>
+
+<section id="st2">
+  <span class="date">Nov 19 &middot; Show &amp; Tell 2</span>
+  <h2>The working core</h2>
+  <p>By Show &amp; Tell 2, everything planned for the Nov 12, Nov 16 and Nov 19 checkpoints was working:</p>
+  <ul>
+    <li>Firebase project, email and password sign-up and login, a <code>users</code> profile on sign-up.</li>
+    <li>Live sessions feed from Firestore (snapshot listener) with a real empty state.</li>
+    <li>Posting: the session and the host's member document in one batch.</li>
+    <li>Join and Leave as Firestore transactions, so two people cannot take the last spot.</li>
+    <li>Group chat on the session screen, members only.</li>
+    <li>Security rules for all four collections (no test mode), tested with allowed and forbidden requests.</li>
+    <li>A debug APK that installs and runs on a phone.</li>
+  </ul>
+  <p class="muted">Demoed live with two accounts: one posts, the other joins, and both chat.</p>
+</section>
+
+<section id="addons">
+  <span class="date">Nov 20 &ndash; Dec 2</span>
+  <h2>Add-ons and changes</h2>
+  <ul>
+    <li><strong>Settings with DataStore:</strong> dark theme, my courses, only my courses, my location.</li>
+    <li><strong>Filter</strong> by course, goal, day and format, and screens that keep their state on rotation.</li>
+    <li><strong>Map:</strong> Google Maps with one pin per study spot, a <em>Nearest session</em> button, and <em>Open in Maps</em> on each session.</li>
+    <li><strong>Places:</strong> posting picks from a searchable list of UVA study spots, so one building never ends up with two spellings. <em>Other place</em> is still available.</li>
+    <li><strong>Google sign-in</strong> through Credential Manager and Firebase.</li>
+  </ul>
+  <p><strong>What changed after testing:</strong></p>
+  <ul>
+    <li>I first had a "within 1 / 5 / 25 miles" filter. Campus is small, and approximate location is blurred by about 500&nbsp;m,
+    so a hard radius was unreliable. It became a <em>Nearest first</em> sort instead.</li>
+    <li>Approximate location picked the wrong building, so the app now asks for precise location too (the user still chooses),
+    with a short explanation before the system popup. One reading only when asked, never stored.</li>
+  </ul>
+</section>
+
+<section id="demo">
+  <span class="date">Dec 3 &middot; Demo Day</span>
+  <h2>Polish and the live demo</h2>
+  <ul>
+    <li>UI redesign: main actions moved to the bottom where the thumb reaches, a standard back arrow, 48&nbsp;dp+ touch targets,
+    goal colors on the cards, and book-icon pins on a less cluttered map.</li>
+    <li>Settings are now saved per account, so two accounts on one phone do not share courses or theme. The filter clears on sign out.</li>
+    <li>Demo: post a session at Clark Hall on a phone, watch it appear live on a second device, join, chat both ways,
+    find the nearest session on the map, then cancel it.</li>
+  </ul>
+</section>
+
+<section id="final">
+  <span class="date">Dec 8 &middot; Final</span>
+  <h2>Final screenshots</h2>
+  <div class="shots">
+    <figure><img src="images/feed.png" alt="Sessions feed"><figcaption>Sessions feed</figcaption></figure>
+    <figure><img src="images/details.png" alt="Session details before joining"><figcaption>Session details</figcaption></figure>
+    <figure><img src="images/details-joined.png" alt="Session details after joining, with chat"><figcaption>Joined, with group chat</figcaption></figure>
+    <figure><img src="images/post.png" alt="Post a session"><figcaption>Post a session</figcaption></figure>
+    <figure><img src="images/filter.png" alt="Filter"><figcaption>Filter</figcaption></figure>
+    <figure><img src="images/map.png" alt="Map of sessions"><figcaption>Map</figcaption></figure>
+    <figure><img src="images/map-nearest.png" alt="Nearest session on the map"><figcaption>Nearest session</figcaption></figure>
+    <figure><img src="images/settings.png" alt="Settings"><figcaption>Settings</figcaption></figure>
+  </div>
+
+  <h2 style="margin-top:28px">What was built</h2>
+  <table>
+    <tr><th>Optional feature</th><th>XP</th><th>Status</th></tr>
+    <tr><td>In-app messaging (group chat)</td><td>25</td><td>Built</td></tr>
+    <tr><td>Map (pins, nearest session, place picker, Open in Maps)</td><td>25</td><td>Built</td></tr>
+    <tr><td>Settings with DataStore (4 settings, per account)</td><td>15</td><td>Built</td></tr>
+    <tr><td>Google sign-in</td><td>10</td><td>Built</td></tr>
+  </table>
+  <p class="muted" style="margin-top:14px">The code, README and APK are in my course repository on GitHub (private).</p>
+</section>
+
+</main>
+
+<footer>HoosStudying &middot; CS 4720 &middot; Fall 2026</footer>
+
+</body>
+</html>
